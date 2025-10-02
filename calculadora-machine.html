@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Bases</title>
+    <!-- estilo css -->
+    <style>
+        body {
+            margin: 0; 
+            padding: 0;
+            font-family:	Courier, sans-serif; 
+            background-color: #723e67;
+            
+        }
+
+      
+
+        /* estilo para o contêiner principal */
+        #container {
+            background-color: #d7a8db;
+            width: 55%; 
+            margin: 50px auto; 
+            text-align: center; 
+            border: solid black;
+            padding: 5%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 20px 12px rgba(31, 0, 37, 0.5);
+        }
+
+            p{
+                color: #6b026b;
+            }
+       
+        h1 {
+            color: #420042; 
+
+           
+        }
+        h3{
+             color:#2c002c;   
+            }
+            ::-webkit-scrollbar {
+            width: 5px;
+            }
+
+            ::-webkit-scrollbar-thumb {
+            background-color: #d7a8db;
+            border-radius: 10px;
+            }
+
+            input{
+                color: #861886;
+                border: #8dd1cb solid 2px;
+                border-radius: 20px;
+               
+            }
+            input::placeholder {
+                color: #8dd1cb; 
+                
+
+            }
+            #inputValue{
+                 display: block;
+                 justify-self: center;
+                 margin: 1% 0;
+            }
+
+        /* estilo para a entrada de texto */
+        input[type="text"] {
+            padding: 8px; /* define o preenchimento interno */
+            font-size: 16px; /* define o tamanho da fonte */
+            border-radius: 20px; /* define o raio das bordas */
+        }
+
+        select{
+                color: #8dd1cb; 
+                border: solid 2px;
+                
+        }
+
+   
+
+        /* estilo para seleção e botão */
+        select,
+        button {
+            padding: 8px; /* define o preenchimento interno */
+            font-size: 16px; /* define o tamanho da fonte */
+            border-radius: 5px; /* define o raio das bordas */
+            cursor: pointer ; /* altera o cursor ao passar por cima */
+            border-radius: 20px;
+        }
+
+
+       
+
+        /* estilo para o botão */
+        button {
+            background-color: #0aadadcb; /* define a cor de fundo do botão */
+            color: #FFFFFF; /* define a cor do texto do botão */
+            border: none; /* remove a borda do botão */
+	        transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+        background-color: #723e67;
+        transform: scale(1.05)
+        }
+        .marca{
+            accent-color:#723e67 ;
+            border-radius: 200px;
+        }
+
+        .texto{
+            font-size: 110%;
+            color: #420042;
+        }
+
+    
+
+        /* estilo para a saída de resultados */
+        #output {
+            width: 50%;
+            padding: 10px; /* define o preenchimento interno */
+            border-radius: 5px; /* define o raio das bordas */
+            background-color: #8dd1cb; /* define a cor de fundo */
+            border: 2px solid black; /* define a borda */
+            text-align: left; /* alinha o texto à esquerda */
+            display: none; /* inicialmente oculta a saída */
+            margin: 3% 25% ;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- contêiner principal -->
+    <div id="container">
+        <!-- título da página -->
+        <h1>Manu Machine</h1>
+        <!-- entrada de valor -->
+        <input id="inputValue" type="text" placeholder="Digite o valor">
+        <!-- seleção da base -->
+        <select id="inputBase">
+            <option value="decimal">Decimal</option>
+            <option value="hexadecimal">Hexadecimal</option>
+            <option value="octal">Octal</option>
+            <option value="binario">Binário</option>
+        </select>
+        <br><br>
+        <!-- opções de conversão -->
+        <h3>Converter para:</h3>
+        <input class="marca" type="checkbox" id="convertDecimal"><label class="texto" for="convertDecimal">Decimal</label>
+        <input class="marca" type="checkbox" id="convertHexadecimal"><label class="texto" for="convertHexadecimal">Hexadecimal</label>
+        <input class="marca" type="checkbox" id="convertOctal"><label class="texto" for="convertOctal">Octal</label>
+        <input class="marca" type="checkbox" id="convertBinario"><label class="texto" for="convertBinario">Binário</label>
+        <br><br>
+        <!-- botão de conversão -->
+        <button onclick="converter()">Converter</button>
+        <!-- saída de resultados -->
+        <div id="output"></div>
+    </div>
+    <!-- script javascript -->
+    <script>
+        // função para converter os valores
+        function converter() {
+            var inputValue = document.getElementById('inputValue').value; // obtém o valor de entrada
+            var inputBase = document.getElementById('inputBase').value; // obtém a base de entrada
+
+            // valida a entrada de acordo com a base selecionada
+            if (!validarEntrada(inputValue, inputBase)) {
+                alert('Por favor, insira um número válido para a base selecionada.');
+                return;
+            }
+
+            // converte o valor para decimal, com base na base de entrada selecionada
+            var decimalValue = parseInt(inputValue, inputBase === 'hexadecimal' ? 16 : inputBase === 'octal' ? 8 : inputBase === 'binario' ? 2 : 10);
+            var outputHTML = ''; // inicializa a variável para armazenar o html de saída
+
+            // verifica se cada opção de conversão está selecionada e adiciona o resultado ao html de saída
+            if (document.getElementById('convertDecimal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Decimal: ${decimalValue}</p>`; // adiciona o resultado ao html
+            }
+            if (document.getElementById('convertHexadecimal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Hexadecimal: ${decimalValue.toString(16).toUpperCase()}</p>`; // converte para hexadecimal e adiciona ao html
+            }
+            if (document.getElementById('convertOctal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Octal: ${decimalValue.toString(8)}</p>`; // converte para octal e adiciona ao html
+            }
+            if (document.getElementById('convertBinario').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Binário: ${decimalValue.toString(2)}</p>`; // converte
+            }
+            document.getElementById('output').innerHTML = outputHTML; // atualiza o conteúdo da saída com o html gerado
+        }
+
+        // Função para validar a entrada de acordo com a base selecionada
+        function validarEntrada(inputValue, inputBase) {
+
+            var validChars = ''; // String para armazenar os caracteres válidos
+
+            // Determina os caracteres válidos com base na base selecionada
+            if (inputBase === 'decimal') {
+                validChars = '0123456789'; // Para base decimal, são válidos os dígitos de 0 a 9
+            } else if (inputBase === 'hexadecimal') {
+                validChars = '0123456789ABCDEFabcdef'; // Para base hexadecimal, são válidos os dígitos de 0 a 9 e as letras de A a F
+            } else if (inputBase === 'octal') {
+                validChars = '01234567'; // Para base octal, são válidos os dígitos de 0 a 7
+            } else if (inputBase === 'binario') {
+                validChars = '01'; // Para base binária, são válidos os dígitos 0 e 1
+            }
+
+            // Verifica se cada caractere da entrada está presente na lista de caracteres válidos
+            for (var i = 0; i < inputValue.length; i++) {
+                if (validChars.indexOf(inputValue[i]) === -1) { // Se o caractere não for encontrado na lista de caracteres válidos
+                    return false; // Retorna falso indicando que a entrada é inválida
+                }
+            }
+            return true; // Retorna verdadeiro indicando que a entrada é válida
+        }
+    </script>
+</body>
+
+</html>
